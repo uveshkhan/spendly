@@ -21,7 +21,7 @@
         </p>
         <div class="landing-hero-actions">
             <a href="{{ url_for('register') }}">Create free account</a>
-            <a href="#how-it-works">See how it works</a>
+            <button type="button" id="open-video-modal">See how it works</button>
         </div>
     </div>
     <div class="landing-hero-preview" id="how-it-works" aria-label="Example Spendly expense dashboard">
@@ -60,6 +60,17 @@
             </div>
         </div>
     </div>
+    <div class="landing-video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+        <div class="landing-video-dialog">
+            <div class="landing-video-header">
+                <h2 id="video-modal-title">See how Spendly works</h2>
+                <button type="button" id="close-video-modal" aria-label="Close video">&times;</button>
+            </div>
+            <div class="landing-video-frame">
+                <iframe id="landing-video" title="Spendly introduction video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section class="features">
@@ -90,4 +101,37 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (() => {
+        const openButton = document.getElementById('open-video-modal');
+        const closeButton = document.getElementById('close-video-modal');
+        const modal = document.getElementById('video-modal');
+        const video = document.getElementById('landing-video');
+        const videoUrl = 'https://www.youtube.com/embed/M7lc1UVf-VE?autoplay=1';
+
+        function openModal() {
+            video.src = videoUrl;
+            modal.hidden = false;
+            closeButton.focus();
+        }
+
+        function closeModal() {
+            modal.hidden = true;
+            video.removeAttribute('src');
+            openButton.focus();
+        }
+
+        openButton.addEventListener('click', openModal);
+        closeButton.addEventListener('click', closeModal);
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.hidden) closeModal();
+        });
+    })();
+</script>
 {% endblock %}
